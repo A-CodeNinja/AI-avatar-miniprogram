@@ -1,0 +1,153 @@
+{
+  "users": {
+    "description": "用户表",
+    "schema": {
+      "bsonType": "object",
+      "required": ["_openid", "points"],
+      "properties": {
+        "_id": {
+          "description": "记录ID"
+        },
+        "_openid": {
+          "description": "用户唯一标识",
+          "bsonType": "string"
+        },
+        "points": {
+          "description": "当前积分",
+          "bsonType": "int",
+          "defaultValue": 100
+        },
+        "totalGenerate": {
+          "description": "总生成次数",
+          "bsonType": "int",
+          "defaultValue": 0
+        },
+        "dailyGenerate": {
+          "description": "今日生成次数",
+          "bsonType": "int",
+          "defaultValue": 0
+        },
+        "lastGenerateDate": {
+          "description": "最后生成日期",
+          "bsonType": "string"
+        },
+        "dailyCheck": {
+          "description": "签到记录",
+          "bsonType": "object",
+          "properties": {
+            "lastDate": {
+              "description": "最后签到日期",
+              "bsonType": "string"
+            },
+            "streak": {
+              "description": "连续签到天数",
+              "bsonType": "int",
+              "defaultValue": 0
+            },
+            "totalDays": {
+              "description": "累计签到天数",
+              "bsonType": "int",
+              "defaultValue": 0
+            }
+          }
+        },
+        "shareCount": {
+          "description": "今日分享次数",
+          "bsonType": "int",
+          "defaultValue": 0
+        },
+        "adWatchCount": {
+          "description": "今日广告观看次数",
+          "bsonType": "int",
+          "defaultValue": 0
+        },
+        "createTime": {
+          "description": "创建时间",
+          "bsonType": "timestamp"
+        },
+        "updateTime": {
+          "description": "更新时间",
+          "bsonType": "timestamp"
+        }
+      }
+    }
+  },
+  "images": {
+    "description": "图片记录表",
+    "schema": {
+      "bsonType": "object",
+      "required": ["_openid", "originalUrl", "resultUrl"],
+      "properties": {
+        "_id": {
+          "description": "记录ID"
+        },
+        "_openid": {
+          "description": "用户标识",
+          "bsonType": "string"
+        },
+        "originalUrl": {
+          "description": "原图URL",
+          "bsonType": "string"
+        },
+        "resultUrl": {
+          "description": "生成结果URL",
+          "bsonType": "string"
+        },
+        "styleType": {
+          "description": "风格类型",
+          "bsonType": "string"
+        },
+        "status": {
+          "description": "状态",
+          "bsonType": "string",
+          "enum": ["success", "failed", "pending"]
+        },
+        "createTime": {
+          "description": "创建时间",
+          "bsonType": "timestamp"
+        }
+      }
+    }
+  },
+  "points_log": {
+    "description": "积分流水表",
+    "schema": {
+      "bsonType": "object",
+      "required": ["_openid", "type", "change", "balance"],
+      "properties": {
+        "_id": {
+          "description": "记录ID"
+        },
+        "_openid": {
+          "description": "用户标识",
+          "bsonType": "string"
+        },
+        "type": {
+          "description": "类型",
+          "bsonType": "string",
+          "enum": ["signin", "ad", "share", "generate", "refund", "invite"]
+        },
+        "change": {
+          "description": "变动值",
+          "bsonType": "int"
+        },
+        "balance": {
+          "description": "变动后余额",
+          "bsonType": "int"
+        },
+        "desc": {
+          "description": "描述",
+          "bsonType": "string"
+        },
+        "extra": {
+          "description": "额外信息",
+          "bsonType": "object"
+        },
+        "createTime": {
+          "description": "创建时间",
+          "bsonType": "timestamp"
+        }
+      }
+    }
+  }
+}

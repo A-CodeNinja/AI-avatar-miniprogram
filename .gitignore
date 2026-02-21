@@ -1,0 +1,54 @@
+# UniApp项目忽略规则
+
+# 依赖
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# UniCloud
+uniCloud-aliyun/database/*.db
+uniCloud-aliyun/database/uniCloud-local-storage.db
+uniCloud-aliyun/database/uniCloud-local-storage.db-shm
+uniCloud-aliyun/database/uniCloud-local-storage.db-wal
+
+# 编译输出
+unpackage/
+.hbuilderx/
+dist/
+build/
+
+# 编辑器
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志
+logs/
+*.log
+
+# 环境配置（包含敏感信息）
+.env
+.env.local
+.env.*.local
+
+# 临时文件
+*.tmp
+*.temp
+.cache/
+.temp/
+
+# 云函数临时文件
+uniCloud-aliyun/cloudfunctions/*/node_modules/
+uniCloud-aliyun/cloudfunctions/*/.temp/
+uniCloud-aliyun/cloudfunctions/*/package-lock.json

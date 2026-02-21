@@ -1,0 +1,7 @@
+{
+  "name": "generateAvatar",
+  "version": "1.0.0",
+  "description": "AI头像生成",
+  "main": "index.js",
+  "dependencies": {}
+}
